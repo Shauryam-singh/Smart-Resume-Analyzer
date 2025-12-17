@@ -1,100 +1,94 @@
 import { Link } from "react-router-dom";
-import { Github, Twitter, Linkedin, Mail, Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Github, Twitter, Linkedin, Send, Sparkles } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-white/30 backdrop-blur-md border-t border-blue-200 mt-16">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-12 grid grid-cols-1 md:grid-cols-4 gap-10">
-        {/* Branding */}
-        <div>
-          <h2 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-400 bg-clip-text text-transparent">
-            Smart Resume Analyzer
-          </h2>
-          <p className="mt-3 text-gray-600">
-            AI-powered resume insights to help you stand out and land your dream job.
-          </p>
-          <div className="flex mt-4 space-x-3">
-            <a
-              href="https://github.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-full bg-blue-50 hover:bg-blue-100 transition"
-            >
-              <Github className="w-5 h-5 text-blue-600" />
-            </a>
-            <a
-              href="https://linkedin.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-full bg-blue-50 hover:bg-blue-100 transition"
-            >
-              <Linkedin className="w-5 h-5 text-blue-600" />
-            </a>
-            <a
-              href="https://twitter.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-full bg-blue-50 hover:bg-blue-100 transition"
-            >
-              <Twitter className="w-5 h-5 text-blue-600" />
-            </a>
+    <footer className="relative w-full bg-slate-50/50 pt-20 pb-10 overflow-hidden">
+      {/* Decorative Blur Background */}
+      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-blue-100/40 rounded-full blur-[100px] -z-10" />
+      
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8">
+          
+          {/* Brand & Mission (Spans 5 columns) */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="flex items-center gap-2">
+               <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-200">
+                  <Sparkles size={20} />
+               </div>
+               <h2 className="text-2xl font-black tracking-tight text-slate-900">
+                 Smart Resume <span className="text-blue-600">AI</span>
+               </h2>
+            </div>
+            <p className="text-slate-500 text-lg leading-relaxed max-w-sm">
+              Empowering the next generation of professionals with AI-driven insights to bypass the ATS and land dream roles.
+            </p>
+            <div className="flex gap-4">
+              {[
+                { icon: Github, href: "https://github.com" },
+                { icon: Linkedin, href: "https://linkedin.com" },
+                { icon: Twitter, href: "https://twitter.com" }
+              ].map((social, i) => (
+                <a
+                  key={i}
+                  href={social.href}
+                  className="w-10 h-10 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-400 hover:text-blue-600 hover:border-blue-600 transition-all"
+                >
+                  <social.icon size={18} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Nav Links (Spans 3 columns) */}
+          <div className="lg:col-span-3 grid grid-cols-2 gap-8">
+            <div className="space-y-4">
+              <h3 className="text-sm font-bold text-slate-900 uppercase tracking-widest">Platform</h3>
+              <ul className="space-y-3 text-slate-500 font-medium text-sm">
+                <li><Link to="/" className="hover:text-blue-600 transition-colors">Overview</Link></li>
+                <li><Link to="/features" className="hover:text-blue-600 transition-colors">Features</Link></li>
+                <li><Link to="/upload" className="hover:text-blue-600 transition-colors">Resume Scan</Link></li>
+              </ul>
+            </div>
+            <div className="space-y-4">
+              <h3 className="text-sm font-bold text-slate-900 uppercase tracking-widest">Company</h3>
+              <ul className="space-y-3 text-slate-500 font-medium text-sm">
+                <li><Link to="/contact" className="hover:text-blue-600 transition-colors">Support</Link></li>
+                <li><Link to="/contact" className="hover:text-blue-600 transition-colors">Privacy</Link></li>
+                <li><Link to="/contact" className="hover:text-blue-600 transition-colors">Contact</Link></li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Newsletter Section (Spans 4 columns) */}
+          <div className="lg:col-span-4 bg-white p-8 rounded-3xl border border-slate-100 shadow-sm space-y-4">
+            <h3 className="text-lg font-bold text-slate-900">Stay Optimized</h3>
+            <p className="text-slate-500 text-sm">Get the latest ATS updates and career tips monthly.</p>
+            <div className="relative group">
+              <input
+                type="email"
+                placeholder="career@domain.com"
+                className="w-full h-12 pl-4 pr-12 rounded-xl bg-slate-50 border-none focus:ring-2 focus:ring-blue-500 text-sm transition-all"
+              />
+              <button className="absolute right-2 top-2 w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white hover:bg-slate-900 transition-colors shadow-lg shadow-blue-100">
+                <Send size={14} />
+              </button>
+            </div>
+            <p className="text-[10px] text-slate-400">By subscribing, you agree to our Terms of Service.</p>
           </div>
         </div>
 
-        {/* Quick Links */}
-        <div>
-          <h3 className="text-lg font-semibold text-gray-800 mb-4">Quick Links</h3>
-          <ul className="space-y-2 text-gray-600">
-            <li>
-              <Link to="/" className="hover:text-blue-600 transition">Home</Link>
-            </li>
-            <li>
-              <Link to="/upload" className="hover:text-blue-600 transition">Upload</Link>
-            </li>
-            <li>
-              <Link to="/features" className="hover:text-blue-600 transition">Features</Link>
-            </li>
-            <li>
-              <Link to="/contact" className="hover:text-blue-600 transition">Contact</Link>
-            </li>
-          </ul>
-        </div>
+        <Separator className="mt-20 mb-8 bg-slate-200" />
 
-        {/* Contact Info */}
-        <div>
-          <h3 className="text-lg font-semibold text-gray-800 mb-4">Contact</h3>
-          <ul className="space-y-2 text-gray-600">
-            <li className="flex items-center gap-2">
-              <Mail className="w-4 h-4 text-blue-600" /> support@smartresume.com
-            </li>
-            <li className="flex items-center gap-2">
-              <Phone className="w-4 h-4 text-blue-600" /> +91 123 456 7890
-            </li>
-          </ul>
-        </div>
-
-        {/* Newsletter */}
-        <div>
-          <h3 className="text-lg font-semibold text-gray-800 mb-4">Subscribe</h3>
-          <p className="text-gray-600 mb-3">Get updates and tips straight to your inbox.</p>
-          <div className="flex gap-2">
-            <input
-              type="email"
-              placeholder="Your email"
-              className="flex-1 px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
-            />
-            <Button className="bg-blue-600 hover:bg-blue-700 text-white">Subscribe</Button>
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-slate-400 text-xs font-bold uppercase tracking-widest">
+          <div className="flex items-center gap-4">
+             <span>Terms</span>
+             <span className="w-1 h-1 rounded-full bg-slate-200" />
+             <span>Privacy</span>
           </div>
+          <p>© {new Date().getFullYear()} Smart Resume Analyzer. Built for the Future.</p>
         </div>
-      </div>
-
-      <Separator className="my-6" />
-
-      {/* Bottom bar */}
-      <div className="py-4 text-center text-gray-500 text-sm">
-        © {new Date().getFullYear()} Smart Resume Analyzer. All rights reserved.
       </div>
     </footer>
   );

@@ -7,23 +7,29 @@ import NotFound from './pages/NotFound';
 import UploadPage from './pages/UploadPage';
 import FeaturesPage from './pages/FeaturesPage';
 import ContactPage from './pages/ContactPage';
+import ScrollToTop from './components/ScrollToTop';
 
 function App() {
-return (
-  <div className="App">
-    <Navbar />
-    <Routes>
-      <Route path="*" element={<NotFound />} />
-      <Route path="/" element={<LandingPage />} />
-      <Route path="/dashboard" element={<Dashboard />} />
-      <Route path="/upload" element={<UploadPage />} />
-      <Route path="/features" element={<FeaturesPage />} />
-      <Route path="/contact" element={<ContactPage />} />
-      {/* Add more routes as needed */}
-    </Routes>
-    <Footer />
-  </div>
-);
+  return (
+    <div className="App flex flex-col min-h-screen">
+      <ScrollToTop /> 
+      
+      <Navbar />
+      
+      <main className="flex-grow">
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/upload" element={<UploadPage />} />
+          <Route path="/features" element={<FeaturesPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      
+      <Footer />
+    </div>
+  );
 }
 
 export default App;
